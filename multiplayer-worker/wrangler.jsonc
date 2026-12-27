@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "xjut-campus-mp",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-12-01",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CAMPUS_ROOM",
+        "class_name": "CampusRoomDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["CampusRoomDO"]
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://*.pages.dev,https://xjut.ccwu.cc,http://localhost:*,http://127.0.0.1:*"
+  }
+}

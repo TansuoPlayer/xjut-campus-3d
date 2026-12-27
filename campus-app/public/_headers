@@ -1,0 +1,52 @@
+# Security headers (intentionally no strict CSP so inline SVG url(#xjut-lg-*),
+# data: displacement maps, Web Audio, and Blob URLs remain unrestricted)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# HTML entry points: always revalidate on every deploy
+/
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate
+
+# Vite content-hashed JS/CSS chunks (mutually exclusive with static public/assets/*)
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# Unhashed static assets under /assets/ (PBR textures, GLB rigs, audio, manifests)
+/assets/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/*.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/*.glb
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/*.json
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/*.sfx
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Unhashed procedural art JSON packs (nursery.json, character art, weather/masonry)
+/art/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Root static media
+/loading-cover.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/favicon.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/sponsor-qr.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

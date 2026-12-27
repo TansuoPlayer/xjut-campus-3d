@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="portal-active" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="light">
+  <script>
+    (function () {
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      var saved = null;
+      try { saved = localStorage.getItem('campus-theme'); } catch (e) {}
+      var prefersDark = false;
+      try { prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) {}
+      var theme = saved === 'dark' ? 'dark' : saved === 'light' ? 'light' : (prefersDark ? 'dark' : 'light');
+      if (meta) meta.setAttribute('content', theme);
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#eaf0f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080e17" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./favicon.png">
+  <title>新疆工业学院 · 3D 校园</title>
+</head>
+<body class="portal-active">
+  <div id="portalRoot"></div>
+  <div id="stage"></div>
+  <div id="labelsLayer" aria-hidden="true"></div>
+  <div id="crosshair" aria-hidden="true"></div>
+
+  <div id="hudRoot" class="hud-root"></div>
+  <div id="joyPad" class="joy-pad"><div class="knob"></div></div>
+
+  <div id="loadScreen" class="load-screen" style="display:none">
+    <div class="load-scrim" aria-hidden="true"></div>
+    <div class="load-card">
+      <div class="load-head">
+        <img src="./assets/emblem-1024.png" alt="" width="48" height="48" class="load-crest" />
+        <div class="load-head-text">
+          <div class="load-title-row">
+            <span class="load-title">新疆工业学院 · 3D 校园</span>
+            <span id="loadPct" class="load-pct">14%</span>
+          </div>
+          <div id="loadSub" class="load-sub">正在初始化校园光影与渲染引擎…</div>
+        </div>
+      </div>
+      <div class="load-steps" aria-hidden="true">
+        <span class="load-step is-active">场景构建</span>
+        <span class="load-step">着色器预编译</span>
+        <span class="load-step">光影音效预热</span>
+      </div>
+      <div class="load-progress" aria-hidden="true"><span id="loadProgressFill" class="load-progress-fill"></span></div>
+      <div id="loadTip" class="load-tip">小提示：进入后按 E 可撸流浪猫、上敞篷跑车、骑单车或与同学挥手打招呼</div>
+      <div class="load-hints" aria-hidden="true">
+        <span><kbd>WASD</kbd> 漫步</span>
+        <span><kbd>Shift</kbd> 疾跑</span>
+        <span><kbd>E</kbd> 互动</span>
+        <span><kbd>M</kbd> 雷达</span>
+        <span><kbd>V</kbd> 换车</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

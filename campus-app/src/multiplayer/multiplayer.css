@@ -1,0 +1,266 @@
+/* Lazy-loaded only when user opens Multiplayer — zero bytes in offline initial CSS */
+.mp-panel {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 58px);
+  left: max(12px, env(safe-area-inset-left));
+  width: min(312px, calc(100vw - 24px));
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  z-index: 42;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--hud-popover);
+  border: 1px solid var(--hud-border);
+  color: var(--hud-ink);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow: var(--hud-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.mp-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mp-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--hud-ink);
+}
+
+.mp-status {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--hud-surface);
+  color: var(--hud-ink-sub, var(--hud-ink));
+}
+
+.mp-status[data-state="on"] {
+  background: rgba(16, 185, 129, 0.22);
+  color: #065f46;
+}
+
+:root[data-theme="dark"] .mp-status[data-state="on"],
+:root:not([data-theme]):has(> head > meta[name="color-scheme"][content="dark"]) .mp-status[data-state="on"],
+:root[data-theme="auto"] body:not(.portal-active).night-ui .mp-status[data-state="on"] {
+  background: rgba(16, 185, 129, 0.28);
+  color: #a7f3d0;
+}
+
+.mp-status[data-state="wait"] {
+  background: rgba(245, 158, 11, 0.22);
+  color: #92400e;
+}
+
+:root[data-theme="dark"] .mp-status[data-state="wait"],
+:root[data-theme="auto"] body:not(.portal-active).night-ui .mp-status[data-state="wait"] {
+  color: #fcd34d;
+}
+
+.mp-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--hud-ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mp-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.mp-lbl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font-size: 12px;
+  color: var(--hud-ink);
+  white-space: nowrap;
+}
+
+.mp-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--hud-hairline);
+  background: var(--hud-surface-hi);
+  color: var(--hud-ink);
+  font-size: 12px;
+  outline: none;
+}
+
+.mp-input::placeholder {
+  color: var(--hud-ink-sub, var(--hud-ink));
+  opacity: 0.68;
+}
+
+.mp-btn {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--hud-hairline);
+  background: var(--hud-surface-hi);
+  color: var(--hud-ink);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mp-btn-primary {
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  color: #ffffff;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+/* High-contrast leave/danger button in both light and dark Liquid Glass themes */
+.mp-btn-danger {
+  background: rgba(220, 38, 38, 0.16);
+  border: 1px solid rgba(220, 38, 38, 0.48);
+  color: #991b1b;
+  font-weight: 600;
+}
+
+:root[data-theme="dark"] .mp-btn-danger,
+:root:not([data-theme]):has(> head > meta[name="color-scheme"][content="dark"]) .mp-btn-danger,
+:root[data-theme="auto"] body:not(.portal-active).night-ui .mp-btn-danger {
+  background: rgba(239, 68, 68, 0.28);
+  border: 1px solid rgba(252, 165, 165, 0.72);
+  color: #fee2e2;
+  font-weight: 600;
+}
+
+.mp-adv {
+  font-size: 11.5px;
+  color: var(--hud-ink);
+  opacity: 0.94;
+}
+
+.mp-adv summary {
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.mp-adv .mp-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mp-hint {
+  margin-top: 4px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--hud-ink-sub, var(--hud-ink));
+  opacity: 0.80;
+}
+
+.mp-connected-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hud-hairline);
+}
+
+.mp-subhead {
+  font-size: 11px;
+  color: var(--hud-ink-sub, var(--hud-ink));
+  opacity: 0.82;
+}
+
+.mp-members {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 128px;
+  overflow-y: auto;
+}
+
+.mp-mem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--hud-surface);
+  color: var(--hud-ink);
+  font-size: 11.5px;
+}
+
+.mp-mem-mode {
+  font-size: 10.5px;
+  color: var(--hud-ink-sub, var(--hud-ink));
+  opacity: 0.82;
+}
+
+.mp-label-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 16;
+}
+
+.mp-peer-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  will-change: transform;
+}
+
+.mp-peer-bubble {
+  max-width: 210px;
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f2540;
+  font-size: 11.5px;
+  line-height: 1.3;
+  box-shadow: 0 6px 16px rgba(8, 26, 52, 0.22);
+  word-break: break-word;
+  text-align: center;
+}
+
+.mp-peer-name {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 34, 60, 0.72);
+  color: #f0f6fc;
+  font-size: 10.5px;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (max-width: 640px) {
+  .mp-panel {
+    top: calc(env(safe-area-inset-top) + 98px);
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+    width: auto;
+    max-height: 62dvh;
+    overflow-y: auto;
+  }
+}
