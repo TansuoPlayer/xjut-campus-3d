@@ -10,6 +10,7 @@ backups/
 LOD/
 campus-refs/
 splat-staging/
+blender-campus/
 
 # Environment & secrets
 .env

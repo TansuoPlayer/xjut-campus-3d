@@ -140,18 +140,7 @@ export function buildNorthGate(
   calN.rotation.y = Math.PI;
   calN.position.set(gx, 10.24, gz - 1.895);
   group.add(calN);
-  // South face (+Z) with 2 stacked dark side-return depth slices behind crimson face
-  for (const [zOff, yOff] of [
-    [1.835, -0.025],
-    [1.862, -0.012],
-  ] as const) {
-    const dS = new THREE.Mesh(new THREE.PlaneGeometry(calW, calH), calDepthMat);
-    dS.position.set(gx, 10.24 + yOff, gz + zOff);
-    group.add(dS);
-  }
-  const calS = new THREE.Mesh(new THREE.PlaneGeometry(calW, calH), calMat);
-  calS.position.set(gx, 10.24, gz + 1.895);
-  group.add(calS);
+  // South face (+Z) intentionally has NO calligraphy title (matches real XJUT North Gate!)
 
   // 4. Center Portal: FULL Continuous Metal Picket Railing (`x ∈ [-12.6, +12.6]`)
   //    Side Bays: Open Vehicle In/Out Lanes with Motorized Liftable Red-White Boom Barriers + Guard Kiosks
